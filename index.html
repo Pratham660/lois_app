@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Live Value</h2>
+<div id="out">Waiting...</div>
+
+<script>
+const ws = new WebSocket("ws://localhost:8000/ws");
+
+ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    document.getElementById("out").innerHTML =
+        `Value: ${data.raw}<br>
+         Double: ${data.double}<br>
+         Squared: ${data.squared}`;
+};
+</script>
+</body>
+</html>
